@@ -1,0 +1,211 @@
+* Hiten Arora - 2025102101 - full registered 8-bit - mode 0
+* 750 MHz, course 180 nm, VDD=1.8 V. Lower-power sizing revised 2 Dec 2026.
+* Includes extracted clock buffers/registers and unchanged required loads.
+* Mode0=one8-bit addition; mode1=two4-bit lanes, upper Cin=0.
+* After running: set curplottitle=Hiten-Arora-2025102101-Q2-PartII
+.include "txt18.txt"
+.include "../magic_simd750/simd8_fast_flat.spice"
+.temp 27
+.options method=gear rshunt=1e12
+Vdd vdd 0 1.8
+Vclock root 0 PULSE(0 1.8 1n .05n .05n 0.6166666667n 1.3333333333n)
+Vda0 da0 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 19.2000000000n 1.8 19.2500000000n 0 21.8666666667n 0 21.9166666667n 1.8 23.2000000000n 1.8 23.2500000000n 0)
+Vda1 da1 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 19.2000000000n 1.8 19.2500000000n 0 20.5333333333n 0 20.5833333333n 1.8 23.2000000000n 1.8 23.2500000000n 0)
+Vda2 da2 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 19.2000000000n 1.8 19.2500000000n 0 21.8666666667n 0 21.9166666667n 1.8 23.2000000000n 1.8 23.2500000000n 0)
+Vda3 da3 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 19.2000000000n 1.8 19.2500000000n 0 20.5333333333n 0 20.5833333333n 1.8 23.2000000000n 1.8 23.2500000000n 0)
+Vda4 da4 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 19.2000000000n 0 19.2500000000n 1.8 20.5333333333n 1.8 20.5833333333n 0 21.8666666667n 0 21.9166666667n 1.8 23.2000000000n 1.8 23.2500000000n 0)
+Vda5 da5 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 19.2000000000n 0 19.2500000000n 1.8 23.2000000000n 1.8 23.2500000000n 0)
+Vda6 da6 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 19.2000000000n 0 19.2500000000n 1.8 20.5333333333n 1.8 20.5833333333n 0 21.8666666667n 0 21.9166666667n 1.8 23.2000000000n 1.8 23.2500000000n 0)
+Vda7 da7 0 PWL(0n 0 7.2000000000n 0 7.2500000000n 1.8 11.2000000000n 1.8 11.2500000000n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 19.2000000000n 0 19.2500000000n 1.8 21.8666666667n 1.8 21.9166666667n 0 23.2000000000n 0 23.2500000000n 1.8 24.5333333333n 1.8 24.5833333333n 0)
+Vdb0 db0 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 17.8666666667n 0 17.9166666667n 1.8 19.2000000000n 1.8 19.2500000000n 0 20.5333333333n 0 20.5833333333n 1.8 23.2000000000n 1.8 23.2500000000n 0 24.5333333333n 0 24.5833333333n 1.8 25.8666666667n 1.8 25.9166666667n 0)
+Vdb1 db1 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0)
+Vdb2 db2 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 20.5333333333n 0 20.5833333333n 1.8 21.8666666667n 1.8 21.9166666667n 0)
+Vdb3 db3 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0)
+Vdb4 db4 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 19.2000000000n 0 19.2500000000n 1.8 21.8666666667n 1.8 21.9166666667n 0)
+Vdb5 db5 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0)
+Vdb6 db6 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 20.5333333333n 0 20.5833333333n 1.8 21.8666666667n 1.8 21.9166666667n 0)
+Vdb7 db7 0 PWL(0n 0 12.5333333333n 0 12.5833333333n 1.8 15.2000000000n 1.8 15.2500000000n 0 23.2000000000n 0 23.2500000000n 1.8 24.5333333333n 1.8 24.5833333333n 0)
+Vdcin dcin 0 PWL(0n 0 8.5333333333n 0 8.5833333333n 1.8 9.8666666667n 1.8 9.9166666667n 0 13.8666666667n 0 13.9166666667n 1.8 15.2000000000n 1.8 15.2500000000n 0 16.5333333333n 0 16.5833333333n 1.8 17.8666666667n 1.8 17.9166666667n 0 20.5333333333n 0 20.5833333333n 1.8 21.8666666667n 1.8 21.9166666667n 0 24.5333333333n 0 24.5833333333n 1.8 25.8666666667n 1.8 25.9166666667n 0)
+Vmode dmode 0 0
+Xdut root da0 da1 da2 da3 da4 da5 da6 da7 db0 db1 db2 db3 db4 db5 db6 db7 dcin dmode out0 out1 out2 out3 out4 out5 out6 out7 out8 out9 vdd 0 simd8_fast_flat
+* Each measurement reads an actual output voltage: expected0=near0V, expected1=near1.8V.
+* Case00: A=00 B=00 Cin=0; expected Sum=00 Cout=0 low_cout=0.
+.meas tran case00_bit0_expected0 FIND v(out0) AT=8.6000000000n
+.meas tran case00_bit1_expected0 FIND v(out1) AT=8.6000000000n
+.meas tran case00_bit2_expected0 FIND v(out2) AT=8.6000000000n
+.meas tran case00_bit3_expected0 FIND v(out3) AT=8.6000000000n
+.meas tran case00_bit4_expected0 FIND v(out4) AT=8.6000000000n
+.meas tran case00_bit5_expected0 FIND v(out5) AT=8.6000000000n
+.meas tran case00_bit6_expected0 FIND v(out6) AT=8.6000000000n
+.meas tran case00_bit7_expected0 FIND v(out7) AT=8.6000000000n
+.meas tran case00_bit8_expected0 FIND v(out8) AT=8.6000000000n
+.meas tran case00_bit9_expected0 FIND v(out9) AT=8.6000000000n
+* Case01: A=FF B=00 Cin=0; expected Sum=FF Cout=0 low_cout=0.
+.meas tran case01_bit0_expected1 FIND v(out0) AT=9.9333333333n
+.meas tran case01_bit1_expected1 FIND v(out1) AT=9.9333333333n
+.meas tran case01_bit2_expected1 FIND v(out2) AT=9.9333333333n
+.meas tran case01_bit3_expected1 FIND v(out3) AT=9.9333333333n
+.meas tran case01_bit4_expected1 FIND v(out4) AT=9.9333333333n
+.meas tran case01_bit5_expected1 FIND v(out5) AT=9.9333333333n
+.meas tran case01_bit6_expected1 FIND v(out6) AT=9.9333333333n
+.meas tran case01_bit7_expected1 FIND v(out7) AT=9.9333333333n
+.meas tran case01_bit8_expected0 FIND v(out8) AT=9.9333333333n
+.meas tran case01_bit9_expected0 FIND v(out9) AT=9.9333333333n
+* Case02: A=FF B=00 Cin=1; expected Sum=00 Cout=1 low_cout=1.
+.meas tran case02_bit0_expected0 FIND v(out0) AT=11.2666666667n
+.meas tran case02_bit1_expected0 FIND v(out1) AT=11.2666666667n
+.meas tran case02_bit2_expected0 FIND v(out2) AT=11.2666666667n
+.meas tran case02_bit3_expected0 FIND v(out3) AT=11.2666666667n
+.meas tran case02_bit4_expected0 FIND v(out4) AT=11.2666666667n
+.meas tran case02_bit5_expected0 FIND v(out5) AT=11.2666666667n
+.meas tran case02_bit6_expected0 FIND v(out6) AT=11.2666666667n
+.meas tran case02_bit7_expected0 FIND v(out7) AT=11.2666666667n
+.meas tran case02_bit8_expected1 FIND v(out8) AT=11.2666666667n
+.meas tran case02_bit9_expected1 FIND v(out9) AT=11.2666666667n
+* Case03: A=FF B=00 Cin=0; expected Sum=FF Cout=0 low_cout=0.
+.meas tran case03_bit0_expected1 FIND v(out0) AT=12.6000000000n
+.meas tran case03_bit1_expected1 FIND v(out1) AT=12.6000000000n
+.meas tran case03_bit2_expected1 FIND v(out2) AT=12.6000000000n
+.meas tran case03_bit3_expected1 FIND v(out3) AT=12.6000000000n
+.meas tran case03_bit4_expected1 FIND v(out4) AT=12.6000000000n
+.meas tran case03_bit5_expected1 FIND v(out5) AT=12.6000000000n
+.meas tran case03_bit6_expected1 FIND v(out6) AT=12.6000000000n
+.meas tran case03_bit7_expected1 FIND v(out7) AT=12.6000000000n
+.meas tran case03_bit8_expected0 FIND v(out8) AT=12.6000000000n
+.meas tran case03_bit9_expected0 FIND v(out9) AT=12.6000000000n
+* Case04: A=00 B=00 Cin=0; expected Sum=00 Cout=0 low_cout=0.
+.meas tran case04_bit0_expected0 FIND v(out0) AT=13.9333333333n
+.meas tran case04_bit1_expected0 FIND v(out1) AT=13.9333333333n
+.meas tran case04_bit2_expected0 FIND v(out2) AT=13.9333333333n
+.meas tran case04_bit3_expected0 FIND v(out3) AT=13.9333333333n
+.meas tran case04_bit4_expected0 FIND v(out4) AT=13.9333333333n
+.meas tran case04_bit5_expected0 FIND v(out5) AT=13.9333333333n
+.meas tran case04_bit6_expected0 FIND v(out6) AT=13.9333333333n
+.meas tran case04_bit7_expected0 FIND v(out7) AT=13.9333333333n
+.meas tran case04_bit8_expected0 FIND v(out8) AT=13.9333333333n
+.meas tran case04_bit9_expected0 FIND v(out9) AT=13.9333333333n
+* Case05: A=FF B=FF Cin=0; expected Sum=FE Cout=1 low_cout=1.
+.meas tran case05_bit0_expected0 FIND v(out0) AT=15.2666666667n
+.meas tran case05_bit1_expected1 FIND v(out1) AT=15.2666666667n
+.meas tran case05_bit2_expected1 FIND v(out2) AT=15.2666666667n
+.meas tran case05_bit3_expected1 FIND v(out3) AT=15.2666666667n
+.meas tran case05_bit4_expected1 FIND v(out4) AT=15.2666666667n
+.meas tran case05_bit5_expected1 FIND v(out5) AT=15.2666666667n
+.meas tran case05_bit6_expected1 FIND v(out6) AT=15.2666666667n
+.meas tran case05_bit7_expected1 FIND v(out7) AT=15.2666666667n
+.meas tran case05_bit8_expected1 FIND v(out8) AT=15.2666666667n
+.meas tran case05_bit9_expected1 FIND v(out9) AT=15.2666666667n
+* Case06: A=FF B=FF Cin=1; expected Sum=FF Cout=1 low_cout=1.
+.meas tran case06_bit0_expected1 FIND v(out0) AT=16.6000000000n
+.meas tran case06_bit1_expected1 FIND v(out1) AT=16.6000000000n
+.meas tran case06_bit2_expected1 FIND v(out2) AT=16.6000000000n
+.meas tran case06_bit3_expected1 FIND v(out3) AT=16.6000000000n
+.meas tran case06_bit4_expected1 FIND v(out4) AT=16.6000000000n
+.meas tran case06_bit5_expected1 FIND v(out5) AT=16.6000000000n
+.meas tran case06_bit6_expected1 FIND v(out6) AT=16.6000000000n
+.meas tran case06_bit7_expected1 FIND v(out7) AT=16.6000000000n
+.meas tran case06_bit8_expected1 FIND v(out8) AT=16.6000000000n
+.meas tran case06_bit9_expected1 FIND v(out9) AT=16.6000000000n
+* Case07: A=0F B=00 Cin=0; expected Sum=0F Cout=0 low_cout=0.
+.meas tran case07_bit0_expected1 FIND v(out0) AT=17.9333333333n
+.meas tran case07_bit1_expected1 FIND v(out1) AT=17.9333333333n
+.meas tran case07_bit2_expected1 FIND v(out2) AT=17.9333333333n
+.meas tran case07_bit3_expected1 FIND v(out3) AT=17.9333333333n
+.meas tran case07_bit4_expected0 FIND v(out4) AT=17.9333333333n
+.meas tran case07_bit5_expected0 FIND v(out5) AT=17.9333333333n
+.meas tran case07_bit6_expected0 FIND v(out6) AT=17.9333333333n
+.meas tran case07_bit7_expected0 FIND v(out7) AT=17.9333333333n
+.meas tran case07_bit8_expected0 FIND v(out8) AT=17.9333333333n
+.meas tran case07_bit9_expected0 FIND v(out9) AT=17.9333333333n
+* Case08: A=0F B=00 Cin=1; expected Sum=10 Cout=0 low_cout=1.
+.meas tran case08_bit0_expected0 FIND v(out0) AT=19.2666666667n
+.meas tran case08_bit1_expected0 FIND v(out1) AT=19.2666666667n
+.meas tran case08_bit2_expected0 FIND v(out2) AT=19.2666666667n
+.meas tran case08_bit3_expected0 FIND v(out3) AT=19.2666666667n
+.meas tran case08_bit4_expected1 FIND v(out4) AT=19.2666666667n
+.meas tran case08_bit5_expected0 FIND v(out5) AT=19.2666666667n
+.meas tran case08_bit6_expected0 FIND v(out6) AT=19.2666666667n
+.meas tran case08_bit7_expected0 FIND v(out7) AT=19.2666666667n
+.meas tran case08_bit8_expected0 FIND v(out8) AT=19.2666666667n
+.meas tran case08_bit9_expected1 FIND v(out9) AT=19.2666666667n
+* Case09: A=0F B=01 Cin=0; expected Sum=10 Cout=0 low_cout=1.
+.meas tran case09_bit0_expected0 FIND v(out0) AT=20.6000000000n
+.meas tran case09_bit1_expected0 FIND v(out1) AT=20.6000000000n
+.meas tran case09_bit2_expected0 FIND v(out2) AT=20.6000000000n
+.meas tran case09_bit3_expected0 FIND v(out3) AT=20.6000000000n
+.meas tran case09_bit4_expected1 FIND v(out4) AT=20.6000000000n
+.meas tran case09_bit5_expected0 FIND v(out5) AT=20.6000000000n
+.meas tran case09_bit6_expected0 FIND v(out6) AT=20.6000000000n
+.meas tran case09_bit7_expected0 FIND v(out7) AT=20.6000000000n
+.meas tran case09_bit8_expected0 FIND v(out8) AT=20.6000000000n
+.meas tran case09_bit9_expected1 FIND v(out9) AT=20.6000000000n
+* Case10: A=F0 B=10 Cin=0; expected Sum=00 Cout=1 low_cout=0.
+.meas tran case10_bit0_expected0 FIND v(out0) AT=21.9333333333n
+.meas tran case10_bit1_expected0 FIND v(out1) AT=21.9333333333n
+.meas tran case10_bit2_expected0 FIND v(out2) AT=21.9333333333n
+.meas tran case10_bit3_expected0 FIND v(out3) AT=21.9333333333n
+.meas tran case10_bit4_expected0 FIND v(out4) AT=21.9333333333n
+.meas tran case10_bit5_expected0 FIND v(out5) AT=21.9333333333n
+.meas tran case10_bit6_expected0 FIND v(out6) AT=21.9333333333n
+.meas tran case10_bit7_expected0 FIND v(out7) AT=21.9333333333n
+.meas tran case10_bit8_expected1 FIND v(out8) AT=21.9333333333n
+.meas tran case10_bit9_expected0 FIND v(out9) AT=21.9333333333n
+* Case11: A=AA B=55 Cin=1; expected Sum=00 Cout=1 low_cout=1.
+.meas tran case11_bit0_expected0 FIND v(out0) AT=23.2666666667n
+.meas tran case11_bit1_expected0 FIND v(out1) AT=23.2666666667n
+.meas tran case11_bit2_expected0 FIND v(out2) AT=23.2666666667n
+.meas tran case11_bit3_expected0 FIND v(out3) AT=23.2666666667n
+.meas tran case11_bit4_expected0 FIND v(out4) AT=23.2666666667n
+.meas tran case11_bit5_expected0 FIND v(out5) AT=23.2666666667n
+.meas tran case11_bit6_expected0 FIND v(out6) AT=23.2666666667n
+.meas tran case11_bit7_expected0 FIND v(out7) AT=23.2666666667n
+.meas tran case11_bit8_expected1 FIND v(out8) AT=23.2666666667n
+.meas tran case11_bit9_expected1 FIND v(out9) AT=23.2666666667n
+* Case12: A=7F B=01 Cin=0; expected Sum=80 Cout=0 low_cout=1.
+.meas tran case12_bit0_expected0 FIND v(out0) AT=24.6000000000n
+.meas tran case12_bit1_expected0 FIND v(out1) AT=24.6000000000n
+.meas tran case12_bit2_expected0 FIND v(out2) AT=24.6000000000n
+.meas tran case12_bit3_expected0 FIND v(out3) AT=24.6000000000n
+.meas tran case12_bit4_expected0 FIND v(out4) AT=24.6000000000n
+.meas tran case12_bit5_expected0 FIND v(out5) AT=24.6000000000n
+.meas tran case12_bit6_expected0 FIND v(out6) AT=24.6000000000n
+.meas tran case12_bit7_expected1 FIND v(out7) AT=24.6000000000n
+.meas tran case12_bit8_expected0 FIND v(out8) AT=24.6000000000n
+.meas tran case12_bit9_expected1 FIND v(out9) AT=24.6000000000n
+* Case13: A=80 B=80 Cin=0; expected Sum=00 Cout=1 low_cout=0.
+.meas tran case13_bit0_expected0 FIND v(out0) AT=25.9333333333n
+.meas tran case13_bit1_expected0 FIND v(out1) AT=25.9333333333n
+.meas tran case13_bit2_expected0 FIND v(out2) AT=25.9333333333n
+.meas tran case13_bit3_expected0 FIND v(out3) AT=25.9333333333n
+.meas tran case13_bit4_expected0 FIND v(out4) AT=25.9333333333n
+.meas tran case13_bit5_expected0 FIND v(out5) AT=25.9333333333n
+.meas tran case13_bit6_expected0 FIND v(out6) AT=25.9333333333n
+.meas tran case13_bit7_expected0 FIND v(out7) AT=25.9333333333n
+.meas tran case13_bit8_expected1 FIND v(out8) AT=25.9333333333n
+.meas tran case13_bit9_expected0 FIND v(out9) AT=25.9333333333n
+* Case14: A=00 B=01 Cin=1; expected Sum=02 Cout=0 low_cout=0.
+.meas tran case14_bit0_expected0 FIND v(out0) AT=27.2666666667n
+.meas tran case14_bit1_expected1 FIND v(out1) AT=27.2666666667n
+.meas tran case14_bit2_expected0 FIND v(out2) AT=27.2666666667n
+.meas tran case14_bit3_expected0 FIND v(out3) AT=27.2666666667n
+.meas tran case14_bit4_expected0 FIND v(out4) AT=27.2666666667n
+.meas tran case14_bit5_expected0 FIND v(out5) AT=27.2666666667n
+.meas tran case14_bit6_expected0 FIND v(out6) AT=27.2666666667n
+.meas tran case14_bit7_expected0 FIND v(out7) AT=27.2666666667n
+.meas tran case14_bit8_expected0 FIND v(out8) AT=27.2666666667n
+.meas tran case14_bit9_expected0 FIND v(out9) AT=27.2666666667n
+* Case15: A=00 B=00 Cin=0; expected Sum=00 Cout=0 low_cout=0.
+.meas tran case15_bit0_expected0 FIND v(out0) AT=28.6000000000n
+.meas tran case15_bit1_expected0 FIND v(out1) AT=28.6000000000n
+.meas tran case15_bit2_expected0 FIND v(out2) AT=28.6000000000n
+.meas tran case15_bit3_expected0 FIND v(out3) AT=28.6000000000n
+.meas tran case15_bit4_expected0 FIND v(out4) AT=28.6000000000n
+.meas tran case15_bit5_expected0 FIND v(out5) AT=28.6000000000n
+.meas tran case15_bit6_expected0 FIND v(out6) AT=28.6000000000n
+.meas tran case15_bit7_expected0 FIND v(out7) AT=28.6000000000n
+.meas tran case15_bit8_expected0 FIND v(out8) AT=28.6000000000n
+.meas tran case15_bit9_expected0 FIND v(out9) AT=28.6000000000n
+.meas tran pavg AVG par('-v(vdd)*i(Vdd)') FROM=7.6666666667n TO=26.3333333333n
+.tran .003n 29.2000000000n 0 .003n
+.save v(root) v(vdd) i(Vdd) v(out0) v(out1) v(out2) v(out3) v(out4) v(out5) v(out6) v(out7) v(out8) v(out9)
+.end

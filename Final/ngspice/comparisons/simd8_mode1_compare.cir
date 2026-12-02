@@ -1,0 +1,61 @@
+* Run this normal NGSPICE file; measured delay is combinational, after input DFF Q.
+* set curplottitle=Hiten-Arora-2025102101-Q2-PartII
+* Hiten Arora 2025102101 - matched full 8-bit comparison mode 1.
+.include "../txt18.txt"
+.include "b8_full.cir"
+.temp 27
+.options method=gear rshunt=1e12
+Vclock root 0 PULSE(0 1.8 1n .05n .05n 0.6166666667n 1.3333333333n)
+Vda0 da0 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 21.866666667n 0 21.916666667n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vda1 da1 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 20.533333333n 0 20.583333333n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vda2 da2 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 21.866666667n 0 21.916666667n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vda3 da3 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 20.533333333n 0 20.583333333n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vda4 da4 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 17.866666667n 0 17.916666667n 1.8 19.200000000n 1.8 19.250000000n 0 23.200000000n 0 23.250000000n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vda5 da5 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 21.866666667n 1.8 21.916666667n 0 23.200000000n 0 23.250000000n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vda6 da6 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 20.533333333n 1.8 20.583333333n 0 23.200000000n 0 23.250000000n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vda7 da7 0 PWL(0n 0 5.866666667n 0 5.916666667n 1.8 12.533333333n 1.8 12.583333333n 0 13.866666667n 0 13.916666667n 1.8 21.866666667n 1.8 21.916666667n 0 24.533333333n 0 24.583333333n 1.8 25.866666667n 1.8 25.916666667n 0)
+Vdb0 db0 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 20.533333333n 0 20.583333333n 1.8 24.533333333n 1.8 24.583333333n 0)
+Vdb1 db1 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0)
+Vdb2 db2 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 20.533333333n 0 20.583333333n 1.8 21.866666667n 1.8 21.916666667n 0)
+Vdb3 db3 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0)
+Vdb4 db4 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 21.866666667n 1.8 21.916666667n 0)
+Vdb5 db5 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0)
+Vdb6 db6 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 20.533333333n 0 20.583333333n 1.8 21.866666667n 1.8 21.916666667n 0)
+Vdb7 db7 0 PWL(0n 0 13.866666667n 0 13.916666667n 1.8 16.533333333n 1.8 16.583333333n 0 24.533333333n 0 24.583333333n 1.8 25.866666667n 1.8 25.916666667n 0)
+Vdcin dcin 0 PWL(0n 0 7.200000000n 0 7.250000000n 1.8 8.533333333n 1.8 8.583333333n 0 9.866666667n 0 9.916666667n 1.8 11.200000000n 1.8 11.250000000n 0 15.200000000n 0 15.250000000n 1.8 16.533333333n 1.8 16.583333333n 0 20.533333333n 0 20.583333333n 1.8 21.866666667n 1.8 21.916666667n 0)
+Vmode dmode 0 1.8
+Vdd_sch vdd_sch 0 1.8
+Xdut_sch root da0 da1 da2 da3 da4 da5 da6 da7 db0 db1 db2 db3 db4 db5 db6 db7 dcin dmode q0_sch q1_sch q2_sch q3_sch q4_sch q5_sch q6_sch q7_sch q8_sch q9_sch vdd_sch 0 b8_sch
+Vdd_ext vdd_ext 0 1.8
+Xdut_ext root da0 da1 da2 da3 da4 da5 da6 da7 db0 db1 db2 db3 db4 db5 db6 db7 dcin dmode q0_ext q1_ext q2_ext q3_ext q4_ext q5_ext q6_ext q7_ext q8_ext q9_ext vdd_ext 0 b8_ext
+.tran .003n 29.4666666667n 0 .003n uic
+.save v(root) i(Vdd_sch) v(q0_sch) v(q1_sch) v(q2_sch) v(q3_sch) v(q4_sch) v(q5_sch) v(q6_sch) v(q7_sch) v(q8_sch) v(q9_sch) v(xdut_sch.s0) v(xdut_sch.s1) v(xdut_sch.s2) v(xdut_sch.s3) v(xdut_sch.s4) v(xdut_sch.s5) v(xdut_sch.s6) v(xdut_sch.s7) v(xdut_sch.high_c) v(xdut_sch.low_c) v(xdut_sch.cin) v(xdut_sch.clk_common) v(xdut_sch.a0) v(xdut_sch.a1) v(xdut_sch.a2) v(xdut_sch.a3) v(xdut_sch.a4) v(xdut_sch.a5) v(xdut_sch.a6) v(xdut_sch.a7) v(xdut_sch.b0) v(xdut_sch.b1) v(xdut_sch.b2) v(xdut_sch.b3) v(xdut_sch.b4) v(xdut_sch.b5) v(xdut_sch.b6) v(xdut_sch.b7) i(Vdd_ext) v(q0_ext) v(q1_ext) v(q2_ext) v(q3_ext) v(q4_ext) v(q5_ext) v(q6_ext) v(q7_ext) v(q8_ext) v(q9_ext) v(xdut_ext.s0) v(xdut_ext.s1) v(xdut_ext.s2) v(xdut_ext.s3) v(xdut_ext.s4) v(xdut_ext.s5) v(xdut_ext.s6) v(xdut_ext.s7) v(xdut_ext.high_c) v(xdut_ext.low_c) v(xdut_ext.cin) v(xdut_ext.clk_common) v(xdut_ext.a0) v(xdut_ext.a1) v(xdut_ext.a2) v(xdut_ext.a3) v(xdut_ext.a4) v(xdut_ext.a5) v(xdut_ext.a6) v(xdut_ext.a7) v(xdut_ext.b0) v(xdut_ext.b1) v(xdut_ext.b2) v(xdut_ext.b3) v(xdut_ext.b4) v(xdut_ext.b5) v(xdut_ext.b6) v(xdut_ext.b7)
+.meas tran sch_critical TRIG v(xdut_sch.a4) VAL=.9 RISE=1 TD=18.2533333333n TARG v(xdut_sch.s4) VAL=.9 FALL=1 TD=18.2533333333n
+.meas tran sch_pavg AVG par('-1.8*i(Vdd_sch)') FROM=6.3333333333n TO=19.6666666667n
+.meas tran sch_pdp PARAM='sch_pavg*sch_critical'
+.meas tran sch_edp PARAM='sch_pavg*sch_critical*sch_critical'
+.meas tran sch_cin_s0_fall TRIG v(xdut_sch.cin) VAL=.9 RISE=1 TD=7.5866666667n TARG v(xdut_sch.s0) VAL=.9 FALL=1 TD=7.5866666667n
+.meas tran sch_cin_s1_fall TRIG v(xdut_sch.cin) VAL=.9 RISE=1 TD=10.2533333333n TARG v(xdut_sch.s1) VAL=.9 FALL=1 TD=10.2533333333n
+.meas tran sch_cin_s2_fall TRIG v(xdut_sch.cin) VAL=.9 RISE=1 TD=7.5866666667n TARG v(xdut_sch.s2) VAL=.9 FALL=1 TD=7.5866666667n
+.meas tran sch_cin_s3_fall TRIG v(xdut_sch.cin) VAL=.9 RISE=1 TD=10.2533333333n TARG v(xdut_sch.s3) VAL=.9 FALL=1 TD=10.2533333333n
+.meas tran sch_cin_low_c_rise TRIG v(xdut_sch.cin) VAL=.9 RISE=1 TD=7.5866666667n TARG v(xdut_sch.low_c) VAL=.9 RISE=1 TD=7.5866666667n
+.meas tran sch_cin_s0_rise TRIG v(xdut_sch.cin) VAL=.9 FALL=1 TD=11.5866666667n TARG v(xdut_sch.s0) VAL=.9 RISE=1 TD=11.5866666667n
+.meas tran sch_cin_s1_rise TRIG v(xdut_sch.cin) VAL=.9 FALL=1 TD=11.5866666667n TARG v(xdut_sch.s1) VAL=.9 RISE=1 TD=11.5866666667n
+.meas tran sch_cin_s2_rise TRIG v(xdut_sch.cin) VAL=.9 FALL=1 TD=11.5866666667n TARG v(xdut_sch.s2) VAL=.9 RISE=1 TD=11.5866666667n
+.meas tran sch_cin_s3_rise TRIG v(xdut_sch.cin) VAL=.9 FALL=1 TD=11.5866666667n TARG v(xdut_sch.s3) VAL=.9 RISE=1 TD=11.5866666667n
+.meas tran sch_cin_low_c_fall TRIG v(xdut_sch.cin) VAL=.9 FALL=1 TD=8.9200000000n TARG v(xdut_sch.low_c) VAL=.9 FALL=1 TD=8.9200000000n
+.meas tran ext_critical TRIG v(xdut_ext.a4) VAL=.9 RISE=1 TD=18.2533333333n TARG v(xdut_ext.s4) VAL=.9 FALL=1 TD=18.2533333333n
+.meas tran ext_pavg AVG par('-1.8*i(Vdd_ext)') FROM=6.3333333333n TO=19.6666666667n
+.meas tran ext_pdp PARAM='ext_pavg*ext_critical'
+.meas tran ext_edp PARAM='ext_pavg*ext_critical*ext_critical'
+.meas tran ext_cin_s0_fall TRIG v(xdut_ext.cin) VAL=.9 RISE=1 TD=10.2533333333n TARG v(xdut_ext.s0) VAL=.9 FALL=1 TD=10.2533333333n
+.meas tran ext_cin_s1_fall TRIG v(xdut_ext.cin) VAL=.9 RISE=1 TD=10.2533333333n TARG v(xdut_ext.s1) VAL=.9 FALL=1 TD=10.2533333333n
+.meas tran ext_cin_s2_fall TRIG v(xdut_ext.cin) VAL=.9 RISE=1 TD=10.2533333333n TARG v(xdut_ext.s2) VAL=.9 FALL=1 TD=10.2533333333n
+.meas tran ext_cin_s3_fall TRIG v(xdut_ext.cin) VAL=.9 RISE=1 TD=7.5866666667n TARG v(xdut_ext.s3) VAL=.9 FALL=1 TD=7.5866666667n
+.meas tran ext_cin_low_c_rise TRIG v(xdut_ext.cin) VAL=.9 RISE=1 TD=10.2533333333n TARG v(xdut_ext.low_c) VAL=.9 RISE=1 TD=10.2533333333n
+.meas tran ext_cin_s0_rise TRIG v(xdut_ext.cin) VAL=.9 FALL=1 TD=8.9200000000n TARG v(xdut_ext.s0) VAL=.9 RISE=1 TD=8.9200000000n
+.meas tran ext_cin_s1_rise TRIG v(xdut_ext.cin) VAL=.9 FALL=1 TD=11.5866666667n TARG v(xdut_ext.s1) VAL=.9 RISE=1 TD=11.5866666667n
+.meas tran ext_cin_s2_rise TRIG v(xdut_ext.cin) VAL=.9 FALL=1 TD=11.5866666667n TARG v(xdut_ext.s2) VAL=.9 RISE=1 TD=11.5866666667n
+.meas tran ext_cin_s3_rise TRIG v(xdut_ext.cin) VAL=.9 FALL=1 TD=11.5866666667n TARG v(xdut_ext.s3) VAL=.9 RISE=1 TD=11.5866666667n
+.meas tran ext_cin_low_c_fall TRIG v(xdut_ext.cin) VAL=.9 FALL=1 TD=8.9200000000n TARG v(xdut_ext.low_c) VAL=.9 FALL=1 TD=8.9200000000n
+.end

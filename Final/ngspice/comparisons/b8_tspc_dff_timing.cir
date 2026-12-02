@@ -1,0 +1,65 @@
+* Hiten Arora 2025102101 - b8 tspc_dff: setup/hold demonstration.
+* Q loads N/P=.90/1.80um. Separate stimuli for all four conditions.
+* Adds25ps margin to the individually measured passing boundaries.
+* Boundary values in DFF_comparisons.txt use individual DFF simulations.
+.include "../txt18.txt"
+.include "b8_cells.cir"
+.temp 27
+.options method=gear rshunt=1e12
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 0.32n 0.32n 0.3466666667n 1.3333333333n)
+* sch_rise_setup: measured pass=43.359ps; demonstrated offset=68.359ps.
+Vd_sch_rise_setup d_sch_rise_setup 0 PWL(0.0000000000n 0 22.2749739583n 0 22.5749739583n 1.8)
+Xff_sch_rise_setup q_sch_rise_setup d_sch_rise_setup clk vdd 0 extra5_sch_rise_setup extra6_sch_rise_setup b8_tspc_dff_sch
+Mn_sch_rise_setup load_sch_rise_setup q_sch_rise_setup 0 0 CMOSN w=.9u l=.18u
+Mp_sch_rise_setup load_sch_rise_setup q_sch_rise_setup vdd vdd CMOSP w=1.8u l=.18u
+.meas tran sch_rise_setup_expected1 FIND v(q_sch_rise_setup) AT=23.1933333333n
+.meas tran cq_sch_rise_setup TRIG v(clk) VAL=.9 RISE=17 TARG v(q_sch_rise_setup) VAL=.9 RISE=1 TD=22.1933333333n
+* sch_rise_hold: measured pass=-10.840ps; demonstrated offset=14.160ps.
+Vd_sch_rise_hold d_sch_rise_hold 0 PWL(0.0000000000n 0 21.5933333333n 0 21.8433333333n 1.8 22.3574934896n 1.8 22.6574934896n 0)
+Xff_sch_rise_hold q_sch_rise_hold d_sch_rise_hold clk vdd 0 extra5_sch_rise_hold extra6_sch_rise_hold b8_tspc_dff_sch
+Mn_sch_rise_hold load_sch_rise_hold q_sch_rise_hold 0 0 CMOSN w=.9u l=.18u
+Mp_sch_rise_hold load_sch_rise_hold q_sch_rise_hold vdd vdd CMOSP w=1.8u l=.18u
+.meas tran sch_rise_hold_expected1 FIND v(q_sch_rise_hold) AT=23.1933333333n
+* sch_fall_setup: measured pass=72.656ps; demonstrated offset=97.656ps.
+Vd_sch_fall_setup d_sch_fall_setup 0 PWL(0.0000000000n 1.8 22.2456770833n 1.8 22.5456770833n 0)
+Xff_sch_fall_setup q_sch_fall_setup d_sch_fall_setup clk vdd 0 extra5_sch_fall_setup extra6_sch_fall_setup b8_tspc_dff_sch
+Mn_sch_fall_setup load_sch_fall_setup q_sch_fall_setup 0 0 CMOSN w=.9u l=.18u
+Mp_sch_fall_setup load_sch_fall_setup q_sch_fall_setup vdd vdd CMOSP w=1.8u l=.18u
+.meas tran sch_fall_setup_expected0 FIND v(q_sch_fall_setup) AT=23.1933333333n
+.meas tran cq_sch_fall_setup TRIG v(clk) VAL=.9 RISE=17 TARG v(q_sch_fall_setup) VAL=.9 FALL=1 TD=22.1933333333n
+* sch_fall_hold: measured pass=12.598ps; demonstrated offset=37.598ps.
+Vd_sch_fall_hold d_sch_fall_hold 0 PWL(0.0000000000n 1.8 21.5933333333n 1.8 21.8433333333n 0 22.3809309896n 0 22.6809309896n 1.8)
+Xff_sch_fall_hold q_sch_fall_hold d_sch_fall_hold clk vdd 0 extra5_sch_fall_hold extra6_sch_fall_hold b8_tspc_dff_sch
+Mn_sch_fall_hold load_sch_fall_hold q_sch_fall_hold 0 0 CMOSN w=.9u l=.18u
+Mp_sch_fall_hold load_sch_fall_hold q_sch_fall_hold vdd vdd CMOSP w=1.8u l=.18u
+.meas tran sch_fall_hold_expected0 FIND v(q_sch_fall_hold) AT=23.1933333333n
+* ext_rise_setup: measured pass=47.754ps; demonstrated offset=72.754ps.
+Vd_ext_rise_setup d_ext_rise_setup 0 PWL(0.0000000000n 0 22.2705794271n 0 22.5705794271n 1.8)
+Xff_ext_rise_setup q_ext_rise_setup d_ext_rise_setup clk vdd 0 extra5_ext_rise_setup extra6_ext_rise_setup b8_tspc_dff_ext
+Mn_ext_rise_setup load_ext_rise_setup q_ext_rise_setup 0 0 CMOSN w=.9u l=.18u
+Mp_ext_rise_setup load_ext_rise_setup q_ext_rise_setup vdd vdd CMOSP w=1.8u l=.18u
+.meas tran ext_rise_setup_expected1 FIND v(q_ext_rise_setup) AT=23.1933333333n
+.meas tran cq_ext_rise_setup TRIG v(clk) VAL=.9 RISE=17 TARG v(q_ext_rise_setup) VAL=.9 RISE=1 TD=22.1933333333n
+* ext_rise_hold: measured pass=8.203ps; demonstrated offset=33.203ps.
+Vd_ext_rise_hold d_ext_rise_hold 0 PWL(0.0000000000n 0 21.5933333333n 0 21.8433333333n 1.8 22.3765364583n 1.8 22.6765364583n 0)
+Xff_ext_rise_hold q_ext_rise_hold d_ext_rise_hold clk vdd 0 extra5_ext_rise_hold extra6_ext_rise_hold b8_tspc_dff_ext
+Mn_ext_rise_hold load_ext_rise_hold q_ext_rise_hold 0 0 CMOSN w=.9u l=.18u
+Mp_ext_rise_hold load_ext_rise_hold q_ext_rise_hold vdd vdd CMOSP w=1.8u l=.18u
+.meas tran ext_rise_hold_expected1 FIND v(q_ext_rise_hold) AT=23.1933333333n
+* ext_fall_setup: measured pass=101.953ps; demonstrated offset=126.953ps.
+Vd_ext_fall_setup d_ext_fall_setup 0 PWL(0.0000000000n 1.8 22.2163802083n 1.8 22.5163802083n 0)
+Xff_ext_fall_setup q_ext_fall_setup d_ext_fall_setup clk vdd 0 extra5_ext_fall_setup extra6_ext_fall_setup b8_tspc_dff_ext
+Mn_ext_fall_setup load_ext_fall_setup q_ext_fall_setup 0 0 CMOSN w=.9u l=.18u
+Mp_ext_fall_setup load_ext_fall_setup q_ext_fall_setup vdd vdd CMOSP w=1.8u l=.18u
+.meas tran ext_fall_setup_expected0 FIND v(q_ext_fall_setup) AT=23.1933333333n
+.meas tran cq_ext_fall_setup TRIG v(clk) VAL=.9 RISE=17 TARG v(q_ext_fall_setup) VAL=.9 FALL=1 TD=22.1933333333n
+* ext_fall_hold: measured pass=9.668ps; demonstrated offset=34.668ps.
+Vd_ext_fall_hold d_ext_fall_hold 0 PWL(0.0000000000n 1.8 21.5933333333n 1.8 21.8433333333n 0 22.3780013021n 0 22.6780013021n 1.8)
+Xff_ext_fall_hold q_ext_fall_hold d_ext_fall_hold clk vdd 0 extra5_ext_fall_hold extra6_ext_fall_hold b8_tspc_dff_ext
+Mn_ext_fall_hold load_ext_fall_hold q_ext_fall_hold 0 0 CMOSN w=.9u l=.18u
+Mp_ext_fall_hold load_ext_fall_hold q_ext_fall_hold vdd vdd CMOSP w=1.8u l=.18u
+.meas tran ext_fall_hold_expected0 FIND v(q_ext_fall_hold) AT=23.1933333333n
+.tran .001n 23.4933333333n 0 .001n
+.save v(clk) v(q_sch_rise_setup) v(d_sch_rise_setup) v(q_sch_rise_hold) v(d_sch_rise_hold) v(q_sch_fall_setup) v(d_sch_fall_setup) v(q_sch_fall_hold) v(d_sch_fall_hold) v(q_ext_rise_setup) v(d_ext_rise_setup) v(q_ext_rise_hold) v(d_ext_rise_hold) v(q_ext_fall_setup) v(d_ext_fall_setup) v(q_ext_fall_hold) v(d_ext_fall_hold)
+.end

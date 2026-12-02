@@ -1,0 +1,29 @@
+* Selected final4-bit CLA:900MHz, nominal tests passed.
+* Same transistor widths as800MHz; Euler diffusion sharing and local internal connections.
+* Real course180nm model,1.8V; L=.18um. Clock buffers and four required sum-Q loads included.
+* Shared-junction AD/AS/PD/PS values are retained as extracted by MAGIC.
+* Demo power depends on this input pattern; full-sweep results are in results/Results.txt.
+* Interactive: run
+* set curplottitle=Hiten-Arora-2025102101-Q1-PartI
+* plot v(xdut.clk_common) v(out0)+2 v(out1)+4 v(out2)+6 v(out3)+8 v(out4)+10
+* Full extracted registered CLA.
+.include "txt18.txt"
+.include "../magic_900/cla_900.spice"
+.options rshunt=1e12 method=gear
+.temp 27
+Vdd vdd 0 1.8
+Vclock root 0 PULSE(0 1.8 1n .05n .05n 0.5055556n 1.1111111n)
+Vda0 da0 0 PWL(0n 0 5.0555556n 0 5.1055556n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0 16.1666667n 0 16.2166667n 1.8 20.6111111n 1.8 20.6611111n 0)
+Vda1 da1 0 PWL(0n 0 5.0555556n 0 5.1055556n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0)
+Vda2 da2 0 PWL(0n 0 5.0555556n 0 5.1055556n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0)
+Vda3 da3 0 PWL(0n 0 5.0555556n 0 5.1055556n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0 12.8333333n 0 12.8833333n 1.8 16.1666667n 1.8 16.2166667n 0 18.3888889n 0 18.4388889n 1.8 20.6111111n 1.8 20.6611111n 0)
+Vdb0 db0 0 PWL(0n 0 8.3888889n 0 8.4388889n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0 16.1666667n 0 16.2166667n 1.8 20.6111111n 1.8 20.6611111n 0)
+Vdb1 db1 0 PWL(0n 0 8.3888889n 0 8.4388889n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0 16.1666667n 0 16.2166667n 1.8 17.2777778n 1.8 17.3277778n 0 18.3888889n 0 18.4388889n 1.8 19.5000000n 1.8 19.5500000n 0)
+Vdb2 db2 0 PWL(0n 0 8.3888889n 0 8.4388889n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0 16.1666667n 0 16.2166667n 1.8 20.6111111n 1.8 20.6611111n 0)
+Vdb3 db3 0 PWL(0n 0 8.3888889n 0 8.4388889n 1.8 9.5000000n 1.8 9.5500000n 0 10.6111111n 0 10.6611111n 1.8 11.7222222n 1.8 11.7722222n 0 12.8333333n 0 12.8833333n 1.8 20.6111111n 1.8 20.6611111n 0)
+Vdcin dcin 0 PWL(0n 0 6.1666667n 0 6.2166667n 1.8 7.2777778n 1.8 7.3277778n 0 9.5000000n 0 9.5500000n 1.8 11.7222222n 1.8 11.7722222n 0 13.9444444n 0 13.9944444n 1.8 15.0555556n 1.8 15.1055556n 0 16.1666667n 0 16.2166667n 1.8 20.6111111n 1.8 20.6611111n 0)
+.tran .005n 23.2222n 0 .005n
+.save v(xdut.clk_common) v(xdut.a0) v(xdut.a1) v(xdut.a2) v(xdut.a3) v(xdut.b0) v(xdut.b1) v(xdut.b2) v(xdut.b3) v(xdut.cin) v(xdut.s0) v(xdut.s1) v(xdut.s2) v(xdut.s3) v(xdut.c4) v(out0) v(out1) v(out2) v(out3) v(out4) v(vdd) i(Vdd)
+Xdut root da0 da1 da2 da3 db0 db1 db2 db3 dcin out0 out1 out2 out3 out4 vdd 0 cla_900
+.meas tran pavg AVG par('-v(vdd)*i(Vdd)') FROM=7n TO=21n
+.end

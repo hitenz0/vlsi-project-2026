@@ -1,0 +1,27 @@
+* Normal NGSPICE deck. Run, then plot v(y_sch) v(y_ext).
+* set curplottitle=Hiten-Arora-2025102101-Q2-Block
+* Hiten Arora 2025102101 - b8 carry_c1: matched schematic/layout test.
+.include "../txt18.txt"
+.include "b8_cells.cir"
+.temp 27
+.options method=gear rshunt=1e12
+Vg0 g0 0 PWL(0n 0 23.000000000n 0 23.050000000n 1.8 44.000000000n 1.8 44.050000000n 0 50.000000000n 0 50.050000000n 1.8 53.000000000n 1.8 53.050000000n 0 59.000000000n 0 59.050000000n 1.8 65.000000000n 1.8 65.050000000n 0 68.000000000n 0 68.050000000n 1.8 74.000000000n 1.8 74.050000000n 0)
+Vncin ncin 0 PWL(0n 0 11.000000000n 0 11.050000000n 1.8 20.000000000n 1.8 20.050000000n 0 32.000000000n 0 32.050000000n 1.8 38.000000000n 1.8 38.050000000n 0 41.000000000n 0 41.050000000n 1.8 47.000000000n 1.8 47.050000000n 0 56.000000000n 0 56.050000000n 1.8 71.000000000n 1.8 71.050000000n 0)
+Vnq0 nq0 0 PWL(0n 0 5.000000000n 0 5.050000000n 1.8 8.000000000n 1.8 8.050000000n 0 14.000000000n 0 14.050000000n 1.8 17.000000000n 1.8 17.050000000n 0 26.000000000n 0 26.050000000n 1.8 29.000000000n 1.8 29.050000000n 0 35.000000000n 0 35.050000000n 1.8 62.000000000n 1.8 62.050000000n 0)
+Vdd_sch vdd_sch 0 1.8
+Xsch y_sch g0 ncin nq0 vdd_sch 0 aux_sch_6 b8_carry_c1_sch
+Mn_sch load_sch y_sch 0 0 CMOSN w=.27u l=.18u
+Mp_sch load_sch y_sch vdd_sch vdd_sch CMOSP w=.54u l=.18u
+Vdd_ext vdd_ext 0 1.8
+Xext y_ext g0 ncin nq0 vdd_ext 0 aux_ext_6 b8_carry_c1_ext
+Mn_ext load_ext y_ext 0 0 CMOSN w=.27u l=.18u
+Mp_ext load_ext y_ext vdd_ext vdd_ext CMOSP w=.54u l=.18u
+.tran .005n 78n 0 .005n
+.save v(y_sch) v(y_ext) i(Vdd_sch) i(Vdd_ext) v(g0) v(ncin) v(nq0)
+.meas tran sch_rise_delay TRIG v(ncin) VAL=.9 RISE=1 TD=10.98000000n TARG v(y_sch) VAL=.9 RISE=1 TD=10.98000000n
+.meas tran sch_fall_delay TRIG v(ncin) VAL=.9 FALL=1 TD=19.98000000n TARG v(y_sch) VAL=.9 FALL=1 TD=19.98000000n
+.meas tran sch_pavg AVG par('-1.8*i(Vdd_sch)') FROM=5n TO=77n
+.meas tran ext_rise_delay TRIG v(nq0) VAL=.9 RISE=1 TD=4.98000000n TARG v(y_ext) VAL=.9 RISE=1 TD=4.98000000n
+.meas tran ext_fall_delay TRIG v(nq0) VAL=.9 FALL=1 TD=7.98000000n TARG v(y_ext) VAL=.9 FALL=1 TD=7.98000000n
+.meas tran ext_pavg AVG par('-1.8*i(Vdd_ext)') FROM=5n TO=77n
+.end

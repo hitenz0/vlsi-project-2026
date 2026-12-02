@@ -1,0 +1,26 @@
+* Normal NGSPICE deck. Run, then plot v(y_sch) v(y_ext).
+* set curplottitle=Hiten-Arora-2025102101-Q2-Block
+* Hiten Arora 2025102101 - b8 tspc_input: matched schematic/layout test.
+.include "../txt18.txt"
+.include "b8_cells.cir"
+.temp 27
+.options method=gear rshunt=1e12
+Vd d 0 PWL(0n 0 8.000000000n 0 8.050000000n 1.8 14.000000000n 1.8 14.050000000n 0 17.000000000n 0 17.050000000n 1.8 20.000000000n 1.8 20.050000000n 0 26.000000000n 0 26.050000000n 1.8 29.000000000n 1.8 29.050000000n 0 32.000000000n 0 32.050000000n 1.8)
+Vclk clk 0 PULSE(0 1.8 3n .05n .05n 1.45n 3n)
+Vdd_sch vdd_sch 0 1.8
+Xsch y_sch d clk vdd_sch 0 aux_sch_5 aux_sch_6 aux_sch_7 b8_tspc_input_sch
+Mn_sch load_sch y_sch 0 0 CMOSN w=.27u l=.18u
+Mp_sch load_sch y_sch vdd_sch vdd_sch CMOSP w=.54u l=.18u
+Vdd_ext vdd_ext 0 1.8
+Xext y_ext d clk vdd_ext 0 aux_ext_5 aux_ext_6 aux_ext_7 b8_tspc_input_ext
+Mn_ext load_ext y_ext 0 0 CMOSN w=.27u l=.18u
+Mp_ext load_ext y_ext vdd_ext vdd_ext CMOSP w=.54u l=.18u
+.tran .005n 39n 0 .005n
+.save v(y_sch) v(y_ext) i(Vdd_sch) i(Vdd_ext) v(clk) v(d)
+.meas tran sch_rise_delay TRIG v(clk) VAL=.9 RISE=1 TD=8.98000000n TARG v(y_sch) VAL=.9 RISE=1 TD=8.98000000n
+.meas tran sch_fall_delay TRIG v(clk) VAL=.9 RISE=1 TD=14.98000000n TARG v(y_sch) VAL=.9 FALL=1 TD=14.98000000n
+.meas tran sch_pavg AVG par('-1.8*i(Vdd_sch)') FROM=5n TO=38n
+.meas tran ext_rise_delay TRIG v(clk) VAL=.9 RISE=1 TD=26.98000000n TARG v(y_ext) VAL=.9 RISE=1 TD=26.98000000n
+.meas tran ext_fall_delay TRIG v(clk) VAL=.9 RISE=1 TD=14.98000000n TARG v(y_ext) VAL=.9 FALL=1 TD=14.98000000n
+.meas tran ext_pavg AVG par('-1.8*i(Vdd_ext)') FROM=5n TO=38n
+.end

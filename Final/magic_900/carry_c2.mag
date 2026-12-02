@@ -1,0 +1,206 @@
+magic
+tech scmos
+timestamp 1795900000
+<< ndiffusion >>
+rect 2 -55 106 -39
+rect 142 -71 206 -39
+<< ntransistor >>
+rect 13 -55 15 -39
+rect 33 -55 35 -39
+rect 53 -55 55 -39
+rect 73 -55 75 -39
+rect 93 -55 95 -39
+rect 153 -71 155 -39
+rect 173 -71 175 -39
+rect 193 -71 195 -39
+<< polysilicon >>
+rect 13 -58 15 -55
+rect 13 -39 15 -32
+rect 33 -58 35 -55
+rect 33 -39 35 -32
+rect 53 -58 55 -55
+rect 53 -39 55 -32
+rect 73 -58 75 -55
+rect 73 -39 75 -32
+rect 93 -58 95 -55
+rect 93 -39 95 -32
+rect 153 -74 155 -71
+rect 153 -39 155 -32
+rect 173 -74 175 -71
+rect 173 -39 175 -32
+rect 193 -74 195 -71
+rect 193 -39 195 -32
+rect 23 140 25 147
+rect 23 159 25 162
+rect 43 140 45 147
+rect 43 159 45 162
+rect 103 140 105 147
+rect 103 171 105 174
+<< polycontact >>
+rect 12 -32 16 -28
+rect 32 -32 36 -28
+rect 52 -32 56 -28
+rect 72 -32 76 -28
+rect 92 -32 96 -28
+rect 152 -32 156 -28
+rect 172 -32 176 -28
+rect 192 -32 196 -28
+rect 22 136 26 140
+rect 42 136 46 140
+rect 102 136 106 140
+<< metal1 >>
+rect 12 -28 16 36
+rect 32 -28 36 48
+rect 52 -28 56 60
+rect 72 -28 76 72
+rect 92 -28 96 60
+rect 2 -67 6 -55
+rect 22 -67 26 -55
+rect 42 -67 46 -55
+rect 62 -67 66 -55
+rect 82 -67 86 -55
+rect 102 -67 106 -55
+rect 122 -55 126 0
+rect 152 -28 156 24
+rect 172 -28 176 84
+rect 192 -28 196 96
+rect 142 -83 146 -71
+rect 162 -83 166 -71
+rect 182 -83 186 -71
+rect 202 -83 206 -71
+rect 222 -71 226 0
+rect 22 0 26 136
+rect 42 0 46 136
+rect 12 159 16 171
+rect 32 159 36 171
+rect 52 159 56 171
+rect 72 108 76 151
+rect 102 0 106 136
+rect 92 171 96 183
+rect 112 171 116 183
+rect 132 108 136 151
+<< m2contact >>
+rect 11 33 17 39
+rect 31 45 37 51
+rect 51 57 57 63
+rect 71 69 77 75
+rect 91 57 97 63
+rect 121 -3 127 3
+rect 151 21 157 27
+rect 171 81 177 87
+rect 191 93 197 99
+rect 221 -3 227 3
+rect 21 -3 27 3
+rect 41 -3 47 3
+rect 71 105 77 111
+rect 101 -3 107 3
+rect 131 105 137 111
+<< ndcontact >>
+rect 2 -55 6 -39
+rect 22 -55 26 -39
+rect 42 -55 46 -39
+rect 62 -55 66 -39
+rect 82 -55 86 -39
+rect 102 -55 106 -39
+rect 142 -71 146 -39
+rect 162 -71 166 -39
+rect 182 -71 186 -39
+rect 202 -71 206 -39
+<< m123contact >>
+rect 1 -70 7 -64
+rect 21 -70 27 -64
+rect 41 -70 47 -64
+rect 61 -70 67 -64
+rect 81 -70 87 -64
+rect 101 -70 107 -64
+rect 141 -86 147 -80
+rect 161 -86 167 -80
+rect 181 -86 187 -80
+rect 201 -86 207 -80
+rect 11 168 17 174
+rect 31 168 37 174
+rect 51 168 57 174
+rect 91 180 97 186
+rect 111 180 117 186
+<< metal3 >>
+rect 2 -67 6 84
+rect 22 -67 26 0
+rect 42 -67 46 84
+rect 62 -67 66 0
+rect 82 -67 86 96
+rect 102 -67 106 0
+rect 142 -83 146 12
+rect 162 -83 166 0
+rect 182 -83 186 12
+rect 202 -83 206 0
+rect 12 84 16 171
+rect 32 108 36 171
+rect 52 96 56 171
+rect 92 12 96 183
+rect 112 108 116 183
+<< m3contact >>
+rect 1 81 7 87
+rect 21 -3 27 3
+rect 41 81 47 87
+rect 61 -3 67 3
+rect 81 93 87 99
+rect 101 -3 107 3
+rect 141 9 147 15
+rect 161 -3 167 3
+rect 181 9 187 15
+rect 201 -3 207 3
+rect 11 81 17 87
+rect 31 105 37 111
+rect 51 93 57 99
+rect 91 9 97 15
+rect 111 105 117 111
+<< psubstratepcontact >>
+rect 122 -55 126 -51
+rect 222 -71 226 -67
+<< pdiffusion >>
+rect 12 147 56 159
+rect 92 147 116 171
+<< ptransistor >>
+rect 23 147 25 159
+rect 43 147 45 159
+rect 103 147 105 171
+<< pdcontact >>
+rect 12 147 16 159
+rect 32 147 36 159
+rect 52 147 56 159
+rect 92 147 96 171
+rect 112 147 116 171
+<< nsubstratencontact >>
+rect 72 147 76 151
+rect 132 147 136 151
+<< nwell >>
+rect -13 126 154 181
+<< metal2 >>
+rect -16 -3 227 3
+rect 91 9 264 15
+rect -16 21 157 27
+rect -16 33 17 39
+rect -16 45 37 51
+rect -16 57 97 63
+rect -16 69 77 75
+rect 1 81 177 87
+rect 51 93 197 99
+rect -16 105 137 111
+<< labels >>
+rlabel metal2 -9 0 -9 0 7 Gnd
+port 8 nsew
+rlabel metal2 208 12 208 12 7 nc
+port 1 nsew
+rlabel metal2 -9 24 -9 24 7 g1
+port 2 nsew
+rlabel metal2 -9 36 -9 36 7 ncin
+port 3 nsew
+rlabel metal2 -9 48 -9 48 7 nq0
+port 4 nsew
+rlabel metal2 -9 60 -9 60 7 nq1
+port 5 nsew
+rlabel metal2 -9 72 -9 72 7 ng0
+port 6 nsew
+rlabel metal2 -9 108 -9 108 7 vdd
+port 7 nsew
+<< end >>
